@@ -4,8 +4,8 @@ A Minetest mod to allow for easy virtual world area extension by layering them o
 
 Multi map consists of a framework (multi_map_core) and comes with a few sample map generator plugins (multi_map_generators).
 
-[[Quickstart]]
-[[Concepts]]
-[[Detailed Overview]]
-[[Writing Map Generator Plugins]]
+[[Quickstart]]<br/>
+[[Concepts]]<br/>
+[[Detailed Overview]]<br/>
+[[Writing Map Generator Plugins]]<br/>
 [[Q&A]]
