@@ -1,5 +1,5 @@
 ##### What's wrong with the current world size?
-Nothing, if that suits your need then by all means stick to that! However there are some that would like to see a bigger world and some that would like to more effectively use the space on the Y axis
+Nothing, if that suits your need then by all means stick to that! However there are some that would like to see a bigger world and some that would like to more effectively use the space on the Y axis. This mod is for those that do aiming to support that goal.
 
 ##### Why use this instead of existing underworld/ overworld mods and mapgens?
 There are some wonderful mods out there, absolutely! It's just too bad multi_map did not exist yet. For various reasons:
