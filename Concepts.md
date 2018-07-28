@@ -1,9 +1,9 @@
 #### Layer
-A slice of the entire Minetest world limited on the XZ axis by the maximum world size and limited on the Y axis by the global layer height setting.
+A slice of the entire Minetest world limited on the XZ axis by the maximum world size and limited on the Y axis by multi map's global layer height setting. Each layer is stacked on top of another automatically based on the global settings. This means that every layer has the same height and whenever you want to go to the next layer, you need to move to the layer above the current one. Also, for each layer you must specify the generator that must be used for the terrain generation, or specify a fallback generator that is used in case no generators for a layer can be found.
 #### Current Layer
-The current layer that is being processed by the multi map engine or the mapgen.
+The current layer that is being processed by the multi map engine or the mapgen or, in case of a player, the current layer that the player is in.
 #### Zone
-In game representation of the current layer, e.g. it can say: "Zone 10: Desert World" in the HUD. For all intents and purposes, it is just a label for a layer to display to the end user and can actually be changed to something else.
+In-game representation of the current layer, e.g. it can say: "Zone 10: Desert World" in the HUD. For all intents and purposes, it is just a label for a layer to display to the end user and can actually be changed to something else.
 #### Y Centerpoint a.k.a. Centerpoint
 The middle of a layer on the Y axis. E.g. for a layer 0 starting at -30912 (start chunk = 0) that is 20 chunks high, the Y centerpoint is at 10 chunks. Which is 80 * 10 = 800 nodes above -30912 = -30112. So the centerpoint of layer 0 is -30112, and the offset/ relative Y at this point is 0.
 #### Offset Y a.k.a. Relative Y
