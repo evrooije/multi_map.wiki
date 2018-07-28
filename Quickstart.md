@@ -4,7 +4,7 @@ Use git to clone or download a zip of master. Get the entire modpack, which will
 #### Modify the Supplied init.lua
 The multi_map_generators mod comes with a few preinstalled map generator plugins. You can create your own mod which depends on multi_map_core and multi_map_generators. If you do so, move the init.lua supplied to your own mod's folder or create a new init.lua and remove the one in multi_map_generators.
 
-Regardless of using your own or changing the one in multi_map_generators, consider the following code:
+Regardless of using your own init.lua or changing the one in multi_map_generators, consider the following code:
 
     local multi_map_generators_path = minetest.get_modpath("multi_map_generators")
     dofile(multi_map_generators_path.."/mmgen_levels.lua")
