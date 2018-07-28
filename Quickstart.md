@@ -6,6 +6,9 @@ The multi_map_generators mod comes with a few preinstalled map generator plugins
 
 Regardless of using your own or changing the one in multi_map_generators, consider the following code:
 
+    local multi_map_generators_path = minetest.get_modpath("multi_map_generators")
+    dofile(multi_map_generators_path.."/mmgen_levels.lua")
+    
     multi_map.number_of_layers = 1
     multi_map.layers_start_chunk = 0
     multi_map.layer_height_chunks = 20
@@ -18,7 +21,7 @@ When you start the game, you would be placed at 0,0,0, but this level is of cour
 We only have 1 layer now, which is of course not mutliple map layers as per the name of this mod. So, let's create a second layer!
 
 #### Adding Layers
-Edit the init.lua and change it to:
+Edit the init.lua. Leave the get_mod_path and dofile lines in there, and change the code below that to:
 
     multi_map.number_of_layers = 2
     multi_map.layers_start_chunk = 0
@@ -30,8 +33,12 @@ In the above, we change the global setting multi_map.number_of_layers to 2. In a
 
 Restart the game. If you now fly up or teleport 1600 nodes higher, you will end up in the next layer (e.g. /teleport 0,-28512,0). Notice that the terrain is the same levels terrain, but that it looks different from the one in the layer below! One configuration change, one extra line! This is all it takes to have a completely new layer that reuses all the logic of the levels mapgen! Yet, the terrain looks completely different!
 
-Let's add yet another layer:
+Let's add yet another layer, but this time one using the simple map generator plugin. Make sure you add a dofile for the mmgen_simple.lua in there as well:
 
+    local multi_map_generators_path = minetest.get_modpath("multi_map_generators")
+    dofile(multi_map_generators_path.."/mmgen_levels.lua")
+    dofile(multi_map_generators_path.."/mmgen_simple.lua")
+    
     multi_map.number_of_layers = 3
     multi_map.layers_start_chunk = 0
     multi_map.layer_height_chunks = 20
