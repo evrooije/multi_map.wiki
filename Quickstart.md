@@ -44,7 +44,8 @@ The third layer is now set to the mmgen_simple plugin, which creates a singlenod
 #### Layer Parameters
 Let's change the stone of our flat land into something different. Change the layer 2 registration call into:
 
-    multi_map.register_generator(2, mmgen_simple.generate, { nodetype = "default:sandstone" })
+    multi_map.register_generator(2, mmgen_simple.generate,
+                                 { nodetype = "default:sandstone" })
 
 The third argument to the registration call is a parameter that will be passed to the plugin. You can pass a table with parameters to the simple plugin. The nodetype will tell mmgen_simple which node to place during the generation of the terrain. Restart the game and fly around to generate some new terrain. Notice that at some point the terrain is no longer stone, but sandstone.
 
