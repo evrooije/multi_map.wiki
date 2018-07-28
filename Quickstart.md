@@ -1,5 +1,5 @@
 #### Install the Modpack
-Use git to clone or download a zip of master. Get the entire modpack, which will give you the multi_map core API and engine as well as a sample with map generator plugins and an init.lua to kick everything off. Place this in your subgame's mods folder and create a new game for that subgame, or add it to your Minetest mods folder and enable it on a newly created world.
+Use git to clone or download a zip of master. Get the entire modpack, which will give you the multi_map core API and engine as well as a sample with map generator plugins and an init.lua to kick everything off. Place this in your subgame's mods folder and create a new game for that subgame, or add it to your Minetest mods folder and enable it on a newly created world. When creating a game or adding this to a subgame, make sure you set the water_level to -31000 and chose the singlenode mapgen!
 
 #### Modify the Supplied init.lua
 The multi_map_generators mod comes with a few preinstalled map generator plugins. You can create your own mod which depends on multi_map_core and multi_map_generators. If you do so, move the init.lua supplied to your own mod's folder or create a new init.lua and remove the one in multi_map_generators.
