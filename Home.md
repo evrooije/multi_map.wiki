@@ -8,4 +8,3 @@ Multi map consists of a framework (multi_map_core) and comes with a few sample m
 [[Concepts]]<br/>
 [[Detailed Overview]]<br/>
 [[Writing Map Generator Plugins]]<br/>
-[[Q&A]]
