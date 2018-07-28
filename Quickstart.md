@@ -55,9 +55,9 @@ Which parameters are available for the map generator plugin is plugin specific, 
 #### Relative Coordinates and Layer Names
 By default, you will see a "zone" and some coordinates in the bottom right of the screen. If you do not set a name for a level, this "zone" will show the layer number that you are currently in. You can add a name to be shown in the HUD by adding the following lines. Teleport between the layers and notice how it shows names now instead of just the "zone" number:
 
-multi_map.set_layer_name(0, "Near Home Lands")
-multi_map.set_layer_name(1, "Remote Lands")
-multi_map.set_layer_name(2, "Flat Lands")
+    multi_map.set_layer_name(0, "Near Home Lands")
+    multi_map.set_layer_name(1, "Remote Lands")
+    multi_map.set_layer_name(2, "Flat Lands")
 
 Restart the game and teleport between the layers (/teleport 0,-30112,0 ; /teleport 0,-28512,0 ; /teleport 0,-26912,0). Keep an eye on the "zone" name and notice how it changes.
 
