@@ -1,5 +1,5 @@
 #### Layer
-A slice of the entire Minetest world limited on the XZ axis by the maximum world size and limited on the Y axis b the global layer height setting.
+A slice of the entire Minetest world limited on the XZ axis by the maximum world size and limited on the Y axis by the global layer height setting.
 #### Current Layer
 The current layer that is being processed by the multi map engine or the mapgen.
 #### Zone
