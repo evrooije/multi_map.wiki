@@ -1,4 +1,4 @@
-[Mod/ Mapgen] Multiple Map Layer Generator [multi_map]
+### [Mod/ Mapgen] Multiple Map Layer Generator [multi_map]
 
 A Minetest mod to allow for easy virtual world area extension by layering them on the Y axis, or for the easy introduction of different style worlds such as overworlds with hills, overworlds with high mountains, underworlds such as nether, the end, sky worlds, single biome only worlds, etc. And then mix them all together if you want.
 
