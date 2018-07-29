@@ -70,4 +70,4 @@ Restart the game and teleport between the layers (/teleport 0,-30112,0 ; /telepo
 
 Did you also notice the coordinates? And how it shows you a different value for the Y coordinate than what you see in the debug info (F5). The coordinates you see are called the "offset Y" or "relative Y". This is the Y coordinate relative to the layer's Y centerpoint. E.g. the Y centerpoint of layer 0 is -30112. Suppose we are at Y = -30100, it would be nice to show a proper "overworld" Y coordinate to the player instead of this large negative value right? Something that is closer to what the player is actually experiencing, like Y = 12 instead of Y = -30100.
 
-This is why we have offset Y/ relative Y. Internally this is also used by map generator plugins to get sane Y levels for terrain generation, but that is described in the [[Writing Map Generator Plugins]].
+This is why we have offset Y/ relative Y. Internally this is also used by map generator plugins to get sane Y levels for terrain generation, but that is described in the [[[[Map Generator Plugins]]]].
