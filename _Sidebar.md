@@ -1,6 +1,6 @@
-[[Quickstart]]
-[[Concepts]]
-[[API]]
-[[Detailed Overview]]
-[[Map Generator Plugins]]
-[[Q and A]]
+[[Quickstart]]<br/>
+[[Concepts]]<br/>
+[[API]]<br/>
+[[Detailed Overview]]<br/>
+[[Map Generator Plugins]]<br/>
+[[Q and A]]<br/>
