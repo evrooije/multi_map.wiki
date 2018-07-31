@@ -5,7 +5,7 @@ Under construction :-)
 [[multi_map.number_of_layers]]<br/>
 [[multi_map.layers_start_chunk]]<br/>
 [[multi_map.layer_height_chunks]]<br/>
-[[multi_map.wrap_layers]]<br/>
+[[multi_map.wrap_layers]] EXPERIMENTAL!! <br/>
 <br/>
 [[multi_map.generate_bedrock]]<br/>
 [[multi_map.generate_skyrock]]<br/>
