@@ -6,6 +6,7 @@ Multi map consists of a framework (multi_map_core) and comes with a few sample m
 
 [[Quickstart]]<br/>
 [[Concepts]]<br/>
+[[Cookbook]]<br/>
 [[API]]<br/>
 [[Detailed Overview]]<br/>
 [[Map Generator Plugins]]<br/>
