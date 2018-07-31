@@ -24,11 +24,10 @@ Under construction :-)
 [[multi_map.map_max]]<br/>
 
 ### Layer Configuration
+[[multi_map.set_layer_params]]<br/>
+[[multi_map.get_layer_name]]<br/>
 [[multi_map.register_fallback_generator]]<br/>
 [[multi_map.register_generator]]<br/>
-[[multi_map.set_layer_name]]<br/>
-[[multi_map.get_layer_name]]<br/>
-
 
 ### HUD
 [[multi_map.hud.enabled]]<br/>
