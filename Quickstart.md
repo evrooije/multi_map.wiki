@@ -78,5 +78,5 @@ Do you have a mapgen that you want to port to multi_map? Or do you want to creat
 
 The [[Q and A]] section answers some questions or concerns you may have and some general info on how this mod came to be.
 
-Enjoy the framework!
+Enjoy the framework!<br/>
 Beer
