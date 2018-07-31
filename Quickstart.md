@@ -62,12 +62,21 @@ Which parameters are available for the map generator plugin is plugin specific, 
 #### Relative Coordinates and Layer Names
 By default, you will see a "zone" and some coordinates in the bottom right of the screen. If you do not set a name for a level, this "zone" will show the layer number that you are currently in. You can add a name to be shown in the HUD by adding the following lines. Teleport between the layers and notice how it shows names now instead of just the "zone" number:
 
-    multi_map.set_layer_name(0, "Near Home Lands")
-    multi_map.set_layer_name(1, "Remote Lands")
-    multi_map.set_layer_name(2, "Flat Lands")
+    multi_map.set_layer_params(0, { name = "Near Home Lands" })
+    multi_map.set_layer_params(1, { name = "Remote Lands" })
+    multi_map.set_layer_params(2, { name = "Flat Lands" })
 
 Restart the game and teleport between the layers (/teleport 0,-30112,0 ; /teleport 0,-28512,0 ; /teleport 0,-26912,0). Keep an eye on the "zone" name and notice how it changes.
 
 Did you also notice the coordinates? And how it shows you a different value for the Y coordinate than what you see in the debug info (F5). The coordinates you see are called the "offset Y" or "relative Y". This is the Y coordinate relative to the layer's Y centerpoint. E.g. the Y centerpoint of layer 0 is -30112. Suppose we are at Y = -30100, it would be nice to show a proper "overworld" Y coordinate to the player instead of this large negative value right? Something that is closer to what the player is actually experiencing, like Y = 12 instead of Y = -30100.
 
-This is why we have offset Y/ relative Y. Internally this is also used by map generator plugins to get sane Y levels for terrain generation, but that is described in the [[[[Map Generator Plugins]]]].
+This is why we have offset Y/ relative Y. Internally this is also used by map generator plugins to get sane Y levels for terrain generation, but that is described in the [[Map Generator Plugins]].
+#### Conclusion
+This is just the tip of the iceberg. Read [[Concepts]] to learn about the terminology used in this mod. The [[Cookbook]] contains many different "recipes" (or, scenarios if you will) how to achieve certain goals with the framework. The [[API]] pages describe the configuration, functions and internal tables of the mod. If you want to understand the inner workings, please have a look at [[Detailed Overview]].
+
+Do you have a mapgen that you want to port to multi_map? Or do you want to create a map generator plugin for use in the framework? Or do you want to have a general overview of how map generator plugins are being called and which coordinates to use when? Then you should have a look at [[Map Generator Plugins]].
+
+The [[Q and A]] section answers some questions or concerns you may have and some general info on how this mod came to be.
+
+Enjoy the framework!
+Beer
