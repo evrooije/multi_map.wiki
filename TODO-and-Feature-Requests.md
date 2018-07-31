@@ -1,3 +1,4 @@
 * Implement world corner noise mixing (ugh)
 * Override teleport or supply new teleport command to allow teleportation using relative Y coordinates of the current layer/ teleportation specifying target layer and relative Y coordinates of the target layer
 * Think about per layer height instead of global layer height setting... ...
+* Check the HUD at Y = -30912, as the zone information disappears due to the player being at Y = -30912.5
