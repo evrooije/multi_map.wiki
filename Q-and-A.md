@@ -1,3 +1,9 @@
+#### What inspired you to create this mod?
+* I wanted to create a new subgame that would use layers to mimic a larger world area
+* I wanted to be able to support different types of world in this game as well
+* I love duane's underworlds mod!! A beautiful example of effective use of the Y space: https://github.com/duane-r/underworlds and https://forum.minetest.net/viewtopic.php?t=16529
+* I love paramat's floatlands!! https://forum.minetest.net/viewtopic.php?f=9&t=9175 and of course part of the mgv7 mapgen
+* These discussions have been around for a while: https://forum.minetest.net/viewtopic.php?f=3&t=17773&hilit=floatlands#p274519, https://forum.minetest.net/viewtopic.php?f=5&t=9183, https://forum.minetest.net/viewtopic.php?f=11&t=10753
 #### What's wrong with the current world size?
 Nothing, if that suits your need then by all means stick to that! However there are some that would like to see a bigger world and some that would like to more effectively use the space on the Y axis. This mod is for those that do aiming to support that goal.
 
