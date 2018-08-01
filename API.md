@@ -1,7 +1,6 @@
 Under construction :-)
 
-### Settings
-#### Main Settings
+### Main Settings
 [[multi_map.number_of_layers]]<br/>
 [[multi_map.layers_start_chunk]]<br/>
 [[multi_map.layer_height_chunks]]<br/>
