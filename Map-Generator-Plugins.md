@@ -47,6 +47,7 @@ As can be seen, the generator checks whether the params argument passed to it is
 Now whenever layer 0 is generated, no parameters are passed. When layer 1 is generated, the height is set to one mapchunk. When layer 2 is generated, both the node and height are specified and passed to the generator, setting the singlenode to sand stone and the height to one mapchunk below water level.
 
 Concluding, the `params` you pass to a layer's generator registration call are the params pushed by the framework to the generator when that layer is being generated. Also, when you work with params in your generator, make sure you test for it's existence (`if params then`) before use.
+### Function Facilities and Structure
 #### Global Noises
 Instead of initializing your own noises locally within the map generator, you can opt for using a global noise. The advantage of using global noises is that especially for 2D noises you will be provided with a memory efficient means to support per layer unique noises. This means you can use the following code in your generator:
 
@@ -84,3 +85,38 @@ To populate the `vm_data` using the aforementioned global 2D noise called "heigh
     end
 
 Notice how similar this loop looks like a normal map generation loop. Also, as you can see, the offset Y (`oy`) is used instead of the absolute Y to test whether to generate the stone terrain. This is one deviation from normal map generation logic that you need to consider. In the above example, when you want to index a 3D noise maps, make sure you use `nixyz` to index the noise map instead.
+#### Multi Map Simple Singlenode Terrain Generator
+Let's have a look at the simple generator, after which I will point out some additional things you need to keep in mind:
+
+    mmgen_simple = {}
+    
+    function mmgen_simple.generate(current_layer, vm, area, vm_data,
+                                   minp, maxp, offset_minp, offset_maxp, params)
+    
+        local nodetype = "default:stone"
+        local height = 0
+    
+        if params and type(params) == "table" then
+            if params.nodetype then nodetype = params.nodetype end
+            if params.height then height = params.height end
+        end
+    
+        local c_ground = multi_map.node[nodetype]
+    
+        if offset_minp.y >= height then
+            multi_map.generate_singlenode_chunk(minp, maxp, area, vm_data,
+                                                multi_map.node["air"])
+        else
+            multi_map.generate_singlenode_chunk(minp, maxp, area, vm_data,
+                                                c_ground)
+        end
+    
+    end
+
+This simple generator does not have a loop to populate the "terrain". It uses multi_map's [[multi_map.generate_singlenode_chunk]] utility function to generate singlenode mapchunks. The voxel manipulator data, `vm_data`, is passed to this utility function and filled there accordingly. The `params` are parsed and the node to populate the chunk with and the height are retrieved from the params table if available. The content ID is retrieved from [[multi_map.node]], a utility table that caches previously retrieved content ID's and is a tad bit easier to use (i.e. spell) than `minetest.get_content_id`.
+
+The offset Y position, `offset_minp.y`, is used to determine whether we are at the height at which we want to generate the singlenode chunks.
+
+One more very important (and hopefully also very noticeable) thing is the absence of any calls to the voxel manipulator, e.g. there is no `vm:set_data(vm_data)`, there is no `vm:calc_lighting()`, there is no `vm:write_to_map()` and there is no `vm:update_liquids()`. This is done by multi_map, and it is best left to multi_map unless you deem it absolutely necessary (and even then, you may run into issues due to the map being written at the very end of the on_generate call anyways).
+
+As stated before, the voxel manipulator data is passed around to various generators in the chain. Only when all generators are done should the data be written to the voxel manipulator, which is done by multi_map. But there are other concerns as well. When you have multiple layers with an overworld and underground, ensuring correct lighting is also a concern taken care of by the framework. As such, do not worry too much about the calls to the voxel manipulator, you can safely leave them out and your code will look much cleaner without them as well.
