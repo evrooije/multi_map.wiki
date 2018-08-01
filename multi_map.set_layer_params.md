@@ -2,7 +2,7 @@
 
     multi_map.set_layer_params(layer, layer_params)
 
-### Parameters
+#### Parameters
 |Parameter|Type|Description|
 |---------|----|-----------|
 |layer|integer|The layer number of the layer to configure|
