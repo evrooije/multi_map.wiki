@@ -44,7 +44,7 @@ As can be seen, the generator checks whether the params argument passed to it is
     multi_map.register_generator(2, mmgen_simple.generate,
                                  { nodetype = "default:sandstone", height = -1 })
 
-Now whenever layer 0 is generated, no parameters are passed. When layer 1 is generated, the height is set to one mapchunk. When layer 2 is generated, both the node and height are specified and passed to the generator, setting the singlenode to sand stone and the height to one mapchunk below water level.
+Now whenever layer 0 is generated, no parameters are passed. When layer 1 is generated, the height is set to one mapchunk. When layer 2 is generated, both the node and height are specified and passed to the generator, setting the singlenode to sand stone and the height to one mapchunk below 0.
 
 Concluding, the `params` you pass to a layer's generator registration call are the params pushed by the framework to the generator when that layer is being generated. Also, when you work with params in your generator, make sure you test for it's existence (`if params then`) before use.
 ### Function Facilities and Structure
