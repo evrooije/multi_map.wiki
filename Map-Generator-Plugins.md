@@ -83,4 +83,4 @@ To populate the `vm_data` using the aforementioned global 2D noise called "heigh
         nixz = nixz + sidelen
     end
 
-As you can see, the offset Y (`oy`) is used to test whether to generate the stone terrain. When using 3D noise maps, make sure you use a `nixyz` index to index the noise map instead.
+Notice how similar this loop looks like a normal map generation loop. Also, as you can see, the offset Y (`oy`) is used instead of the absolute Y to test whether to generate the stone terrain. This is one deviation from normal map generation logic that you need to consider. In the above example, when you want to index a 3D noise maps, make sure you use `nixyz` to index the noise map instead.
