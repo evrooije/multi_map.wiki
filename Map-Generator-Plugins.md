@@ -29,7 +29,7 @@ You must however understand when to use the offset/ relative position (`offset_m
 
 Whenever you use a 3D map, you should use the absolute Y value to get the noise value in order to avoid repetition of the 3D noise in each layer. Especially global 3D noise is not reseeded per layer but truly global. If you were to use the offset value, you would retrieve the same Y value for the 3D noise again and again, which would result in the repetition of noise values. Any other case where you would not care about noise values (or any other values) relative to a layer's center point, you can use the absolute positions instead of the relative ones.
 #### Parameters
-During the registration of the map generator, you can pass some initialization time parameters. These can be anything, e.g. tables, primitive values or even functions. What is done with these parameters is fully determined by the map generator itself. To give an example, the simple generator allows you to pass a table with two variables, one for the node to generate and one for the height of the singlenode terrain:
+During the registration of the map generator, you can pass some initialization time parameters. These can be anything, e.g. tables, primitive values or even functions. What is done with these parameters is fully determined by the map generator itself. To give an example, the simple generator allows you to pass a table with two variables, one for the node to generate and one for the height of the singlenode terrain (from mmgen_simple.lua):
 
     if params and type(params) == "table" then
         if params.nodetype then nodetype = params.nodetype end
