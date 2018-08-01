@@ -1,3 +1,14 @@
+### Contents
+* [Function Signature](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#function-signature)
+  * [Overall Syntax and Parameters](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#overall-syntax-and-parameters)
+  * [Voxel Manipulator data](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#voxel-manipulator-data)
+  * [Parameters](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#parameters)
+* [Function Facilities and Structure](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#function-facilities-and-structure)
+  * [Global Noises](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#global-noises)
+  * [Populating the Voxel Manipulator Data](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#populating-the-voxel-manipulator-data)
+  * [Multi Map Simple Singlenode Terrain Generator](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#multi-map-simple-singlenode-terrain-generator)
+* [Porting Mapgens to Multi Map](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#porting-mapgens-to-multi-map)
+
 ### Function Signature
 #### Overall Syntax and Parameters
     function(current_layer, vm, area, vm_data, minp, maxp,
