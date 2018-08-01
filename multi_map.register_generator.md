@@ -2,7 +2,7 @@
 
     multi_map.register_generator([position,] generator [, arguments])
 
-### Parameters
+#### Parameters
 |Parameter|Type|Description|
 |---|---|---|
 |position|integer|Optional layer number for which this generator will be called. If nil, the generator will be registered for all layers in the world|
