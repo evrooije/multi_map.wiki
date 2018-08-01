@@ -1,3 +1,49 @@
 ### Function Signature
 
-    function(current_layer, vm, area, vm_data, minp, maxp, offset_minp, offset_maxp, params)
+    function(current_layer, vm, area, vm_data, minp, maxp,
+             offset_minp, offset_maxp, params)
+
+|Parameter|Type|Description|
+|---|---|---|
+|current_layer|integer|The current layer that is being generated|
+|vm|VoxelManip|The voxel manipulator|
+|area|VoxelArea|The voxel area that is currently being generated|
+|vm_data|integer[]|The voxel data|
+|minp|vector3d|The minimum position of the area|
+|maxp|vector3d|The maximum position of the area|
+|offset_minp|vector3d|The minimum position of the area, with the Y coordinate relative to the current layer's Y centerpoint|
+|offset_minp|vector3d|The maximum position of the area, with the Y coordinate relative to the current layer's Y centerpoint|
+|params|any|The paramaters, as passed during the [[multi_map.register_generator]] or [[multi_map.register_fallback_generator]] call|
+
+As can be seen, many paramaters will provide you with the basics needed to do map generation. The framework initializes such things as the voxel manipulator, the area, the positions, etc. only once and passes them to all the generators in the chain. This way, map generators do not have to bother getting the voxel manipulator or setting the positions.
+#### VoxelManip data
+The `vm_data` whihc is to contain the content ID's of the nodes you want to place is passed to the function. This is done as there could be multiple generators in the chain that will have to work on the same data. E.g. one generator will generate stone terrian by setting certain elements in the content ID array to stone. The next generator could carve out some caves by setting air in the array. Yet another will then test the array for flat areas in order to place buildings or other structures, which are then again written to the `vm_data` array. As such, it is essential to understand that the voxel manipulator data array is created once and that you should understand that it could potentially already contain data (so you may need to test for `ignore` nodes before writing).
+
+You should never set the `vm_data` to a new array and write this array to the voxel manipulator, as that will be completely useless. The vm_data reference in the framework is the one that will be used in a final call to set the voxel manipulators data. This will overwrite any data that you had put in your own (local) array.
+####Offset Positions
+Besides getting the absolute minimum and maximum position of the mapchunk that is being generated, you will also be given an offset minimum and maximum, where the Y is set to a coordinate relative to the current layer's Y centerpoint, i.e. the layer's water level. You can use this to perform height map calculations relative to the current layer when looping from `offset_minp.y` to `offset_maxp.y`. You can test whether this offset Y is smaller than your terrain map value at that XZ position (e.g. a hill 100 nodes above water level) and generate stone.
+
+Now when you move up one layer, the absolute Y coordinates will change. But the offset Y coordinates will again be relative to the next layer's centerpoint. You can reuse the exact same logic (e.g. if offset Y < 100 nodes high hill then generate stone) by using the offset positions. This way you do not need to recalculate the noises or the absolute Y values yourself. It is all done by the framework and you can just code away your terrain height logic as if you were when creating a normal map generator.
+
+You must however understand when to use the offset/ relative position (`offset_minp` and `offset_maxp`) and when to use the absolute one (`minp` and `maxp`). You use the offset ones whenever you think about terrain relative to the "water level" or the center of the layer. This applies to 2D terrain maps with values containing elevation, 2D vegetation maps, etc. When using global 2D maps, you will have reseeded noises for each layer, so repetition of noise values is avoided.
+
+Whenever you use a 3D map, you should use the absolute Y value to get the noise value in order to avoid repetition of the 3D noise in each layer. Especially global 3D noise is not reseeded per layer but truly global. If you were to use the offset value, you would retrieve the same Y value for the 3D noise again and again, which would result in the repetition of noise values. Any other case where you would not care about noise values (or any other values) relative to a layer's center point, you can use the absolute positions instead of the relative ones.
+#### Parameters
+During the registration of the map generator, you can pass some initialization time parameters. These can be anything, e.g. tables, primitive values or even functions. What is done with these parameters is fully determined by the map generator itself. To give an example, the simple generator allows you to pass a table with two variables, one for the node to generate and one for the height of the singlenode terrain:
+
+    if params and type(params) == "table" then
+        if params.nodetype then nodetype = params.nodetype end
+        if params.height then height = params.height end
+    end
+
+As can be seen, the generator checks whether the params argument passed to it is a table and if so it will try to read nodetype and height from the table. During initialization, you can specify:
+
+    multi_map.register_generator(0, mmgen_simple.generate)
+    multi_map.register_generator(1, mmgen_simple.generate,
+                                 { height = 1 })
+    multi_map.register_generator(2, mmgen_simple.generate,
+                                 { nodetype = "default:sandstone", height = -1 })
+
+Now whenever layer 0 is generated, no parameters are passed. When layer 1 is generated, the height is set to one mapchunk. When layer 2 is generated, both the node and height are specified and passed to the generator, setting the singlenode to sand stone and the height to one mapchunk below water level.
+
+Concluding, the `params` you pass to a layer's generator registration call are the params pushed by the framework to the generator when that layer is being generated.
