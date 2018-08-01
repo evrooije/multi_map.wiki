@@ -2,7 +2,7 @@
 
     multi_map.get_layer_name(layer)
 
-### Parameters
+#### Parameters
 |Parameter|Type|Description|
 |---|---|---|
 |layer|integer|Layer number to get the name from|
