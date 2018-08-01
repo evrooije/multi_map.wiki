@@ -16,7 +16,8 @@ Multiple calls to this function for the same layer are allowed, with each call a
 
 #### Example
 
-    multi_map.register_generator(0, mmgen_simple.generate, { nodetype = "default:sandstone", height = 1 })
+    multi_map.register_generator(0, mmgen_simple.generate,
+                                 { nodetype = "default:sandstone", height = 1 })
     multi_map.register_generator(0, my_mmgen_caves.generate_terrain)
 
 Registers the simple map generator for layer 0 passing sandstone as the singlenode to use for the terrain and a height of 1 mapchunk above the Y centerpoint as the Y position where to start generating the singlenode chunks. After this, a second generator is appended to the chain of a fictuous `my_mmgen_caves.terrain` function.
