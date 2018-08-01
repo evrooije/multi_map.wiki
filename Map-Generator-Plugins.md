@@ -13,7 +13,7 @@
 |maxp|vector3d|The maximum position of the area|
 |offset_minp|vector3d|The minimum position of the area, with the Y coordinate relative to the current layer's Y centerpoint|
 |offset_minp|vector3d|The maximum position of the area, with the Y coordinate relative to the current layer's Y centerpoint|
-|params|any|The paramaters, as passed during the [[multi_map.register_generator]] or [[multi_map.register_fallback_generator]] call|
+|params|   |The paramaters, as passed during the [[multi_map.register_generator]] or [[multi_map.register_fallback_generator]] call|
 
 As can be seen, many paramaters will provide you with the basics needed to do map generation. The framework initializes such things as the voxel manipulator, the area, the positions, etc. only once and passes them to all the generators in the chain. This way, map generators do not have to bother getting the voxel manipulator or setting the positions.
 #### Voxel Manipulator data
