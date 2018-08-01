@@ -1,5 +1,5 @@
 ### Function Signature
-
+#### Overall Syntax and Parameters
     function(current_layer, vm, area, vm_data, minp, maxp,
              offset_minp, offset_maxp, params)
 
@@ -16,8 +16,8 @@
 |params|any|The paramaters, as passed during the [[multi_map.register_generator]] or [[multi_map.register_fallback_generator]] call|
 
 As can be seen, many paramaters will provide you with the basics needed to do map generation. The framework initializes such things as the voxel manipulator, the area, the positions, etc. only once and passes them to all the generators in the chain. This way, map generators do not have to bother getting the voxel manipulator or setting the positions.
-#### VoxelManip data
-The `vm_data` whihc is to contain the content ID's of the nodes you want to place is passed to the function. This is done as there could be multiple generators in the chain that will have to work on the same data. E.g. one generator will generate stone terrian by setting certain elements in the content ID array to stone. The next generator could carve out some caves by setting air in the array. Yet another will then test the array for flat areas in order to place buildings or other structures, which are then again written to the `vm_data` array. As such, it is essential to understand that the voxel manipulator data array is created once and that you should understand that it could potentially already contain data (so you may need to test for `ignore` nodes before writing).
+#### Voxel Manipulator data
+The `vm_data` which is to contain the content ID's of the nodes you want to place is passed to the function. This is done as there could be multiple generators in the chain that will have to work on the same data. E.g. one generator will generate stone terrian by setting certain elements in the content ID array to stone. The next generator could carve out some caves by setting air in the array. Yet another will then test the array for flat areas in order to place buildings or other structures, which are then again written to the `vm_data` array. As such, it is essential to understand that the voxel manipulator data array is created once and that you should understand that it could potentially already contain data (so you may need to test for `ignore` nodes before writing).
 
 You should never set the `vm_data` to a new array and write this array to the voxel manipulator, as that will be completely useless. The vm_data reference in the framework is the one that will be used in a final call to set the voxel manipulators data. This will overwrite any data that you had put in your own (local) array.
 ####Offset Positions
@@ -46,4 +46,41 @@ As can be seen, the generator checks whether the params argument passed to it is
 
 Now whenever layer 0 is generated, no parameters are passed. When layer 1 is generated, the height is set to one mapchunk. When layer 2 is generated, both the node and height are specified and passed to the generator, setting the singlenode to sand stone and the height to one mapchunk below water level.
 
-Concluding, the `params` you pass to a layer's generator registration call are the params pushed by the framework to the generator when that layer is being generated.
+Concluding, the `params` you pass to a layer's generator registration call are the params pushed by the framework to the generator when that layer is being generated. Also, when you work with params in your generator, make sure you test for it's existence (`if params then`) before use.
+#### Global Noises
+Instead of initializing your own noises locally within the map generator, you can opt for using a global noise. The advantage of using global noises is that especially for 2D noises you will be provided with a memory efficient means to support per layer unique noises. This means you can use the following code in your generator:
+
+    local height_map_2dmap =
+        multi_map.get_global_2dmap_flat("height_map", chulenxz, minposxz)
+
+You do not need to specify a layer to use (as multi_map will internally determine that the current layer must be used). During the registration of the global map, multi_map will uniquely seed each layer's noise params. During map generation the noise and noise map of that layer is created and cached for the remainder of the on_generate call. The map generator or completely oblivious to the fact that a different noise is provided per layer, the code is layer agnostic and no layer specific calculations need to be done within the map generator to generate terrain. You only need to think about when to use offset positions or absolute positions when indexing the noise map.
+#### Populating the Voxel Manipulator Data
+To populate the `vm_data` using the aforementioned global 2D noise called "height_map", you can use the following bare bone z, y, x loops:
+
+    local nixyz = 1
+    local nixz = 1
+    
+    for z = minp.z, maxp.z do
+        local oy = offset_minp.y
+        for y = minp.y, maxp.y do
+            local vi = area:index(minp.x, y, z)
+            for x = minp.x, maxp.x do
+                local height = height_map_2dmap[nixz]
+    
+                if oy <= height then
+                    vm_data[vi] = multi_map.node["default:stone"]
+                elseif oy <= 0 then
+                    vm_data[vi] = multi_map.node["default:water_source"]
+                end
+    
+                nixyz = nixyz + 1
+                nixz = nixz + 1
+                vi = vi + 1
+            end
+            nixz = nixz - sidelen
+            oy = oy + 1
+        end
+        nixz = nixz + sidelen
+    end
+
+As you can see, the offset Y (`oy`) is used to test whether to generate the stone terrain. When using 3D noise maps, make sure you use a `nixyz` index to index the noise map instead.
