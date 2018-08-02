@@ -159,7 +159,8 @@ Have a look at the original at https://github.com/paramat/levels/blob/master/ini
 
 * At the start, constants are defined. These could potentially be tuned in order to tweak the appearance of the terrain. As such, you can consider making these parameters
 * It then continues to define noises. You can consider rewriting these into global noises
-* Use the offset Y (relative Y)
+* Change the mapgen callback registration into a function definition
+* As a normal mapgen it works around the world centerpoint instead of the layer centerpoint. As such, it uses absolute Y values for e.g. the density, the height where to place the lava, where to start floatlands, etc. We need to change this to use the offset Y (relative Y) instead of absolute vaules
 
 #### Convert Local Settings and Constants to Params
 We will support both the below settings (<snip> denotes where we have cut the code for brevity's sake) as defaults as well as params:
@@ -236,6 +237,21 @@ This can be replaced with the following:
     local nvals_terrain = get_global_3dmap_flat("terrain", chulens3d, minpos3d)
     local nvals_spike = multi_map.get_global_2dmap_flat("spike", chulens2d, minpos2d)
 
+#### Change the Callback Registration into a Function Definition
+Where it says:
+
+    minetest.register_on_generated(function(minp, maxp, seed)
+
+You need to change this callback registration into a normal function with the following signature:
+
+    mmgen_levels = {}
+    <snip>
+    function mmgen_levels.generate(current_layer, vm, area, data, minp, maxp,
+                                   offset_minp, offset_maxp, params)
+
+You place the `mmgen_levels` table definition at the very beginning of the code, in order to define a function in that table. It can then later be used to uniquely reference the function to use for the multi_map generator plugin registration (e.g. in case you have multiple map generators that all have a function named `generate`).
+
+We then define a `generate` function in the `mmgen_levels` table using the standard multi_map generator plugin function signature. There is one minor deviation, which is the use of `data` instead of `vm_data`. This is easier as the original mapgen uses `data`. So to avoid having to replace all occurences of `data` with `vm_data` we just change the signature instead.
 #### Introduce Offset Y
 We can leave the loops mostly intact as we will index 3D noises and can use the absolute Y for that. We want to introduce a relative Y which we can initialize with the offset Y passed to the function, like this:
 
@@ -303,4 +319,4 @@ Into:
         )
     end
 
-Etc., etc. Compare the original levels code with the end result here https://github.com/evrooije/multi_map/blob/master/multi_map_generators/mmgen_levels.lua to see the differences between a normal map generator and one that works within the multi_map framework.
+Etc., etc., etc. At every point where an absolute Y value is used in the original (the `y` from the `minp.y` to `maxp.y` loop), you need to consider whether the relative Y must be used in the multi_map compatible version. Compare the original levels code at https://github.com/paramat/levels/blob/master/init.lua with the end result here https://github.com/evrooije/multi_map/blob/master/multi_map_generators/mmgen_levels.lua to see all the differences between a normal map generator and one that works within the multi_map framework. The code is very similar except where you either choose to or need to use multi_map constructs. In most cases porting a map generator to a multi_map compatible map generator plugin should be pretty straightforward.
