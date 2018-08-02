@@ -151,4 +151,72 @@ When porting an existing map generator to multi_map, you generally have to follo
 
 These are pretty much the steps needed, but we will go into an example below as well to show this process hands on and in more detail.
 #### Mapgen Porting Example
-Under construction
+For the porting example we will use the levels mapgen originally devised by paramat: https://github.com/paramat/levels
+
+The mapgen uses a 3D density gradient noise which determines whether to generate terrain or not. The big advantage of this type of terrain generation is that it supports overhangs and natural bridges in the terrain whilst avoiding having to use a combination of 2D noise for basic terrain and 3D noise for generating large blobs on top of this 2D terrain. At the same time, the mapgen creates floatlands, which is always a very nifty thing to have in order to maximize the usefulness of the Y axis!
+
+Have a look at the original at https://github.com/paramat/levels/blob/master/init.lua and note the following:
+
+* At the start, constants are defined. These could potentially be tuned in order to tweak the appearance of the terrain. As such, you can consider making these parameters
+* It then continues to define noises. You can consider rewriting these into global noises
+* 
+#### Convert Settings to Params
+We will support both the below settings (<snip> denotes where we have cut the code for brevity's sake) as defaults as well as params:
+
+    local TERSCA = 96
+    local TSPIKE = 1.2
+    <snip>
+    local UNDEROFF = -0.2
+    local LUXCHA = 1 / 9 ^ 3
+
+We leave the above settings in. At the same time, we will have params containing the above settings, e.g. the params table can contain:
+
+    params = {
+        tersca = 96,
+        tspike = 1.2,
+        <snip>
+        underoff = -0.2,
+        luxcha = 1 / 9 ^ 3
+    }
+
+Within the generator's callback function, these parameters can be e.g. queried like this:
+
+    function mmgen_levels.generate(current_layer, vm, area, data, minp, maxp,
+                                   offset_minp, offset_maxp)
+        if not params then params = {}
+        <snip>
+        if n_spike > (params.tspike or TSPIKE) then
+        <snip>
+
+#### Convert Local Noises to Global Noises
+The local noise to global noise conversion can be done this way. Change the 3D local noise parameters:
+
+    local np_terrain = {
+        offset = 0,
+        <snip>
+        lacunarity = 2.0,
+    }
+
+Into a global noise registration and name it e.g. terrain:
+
+    multi_map.register_global_3dmap("terrain", {
+        offset = 0,
+        <snip>
+        lacunarity = 2.0,
+    })
+
+And change the 2D noise parameters:
+
+    local np_spike = {
+        offset = 0,
+        <snip>
+        flags = "noeased"
+    }
+
+Into a global 2D noise:
+
+    multi_map.register_global_2dmap("spike", {
+        offset = 0,
+        <snip>
+        flags = "noeased"
+    })
