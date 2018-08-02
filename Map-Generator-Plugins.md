@@ -159,7 +159,7 @@ Have a look at the original at https://github.com/paramat/levels/blob/master/ini
 
 * At the start, constants are defined. These could potentially be tuned in order to tweak the appearance of the terrain. As such, you can consider making these parameters
 * It then continues to define noises. You can consider rewriting these into global noises
-* 
+* Use the offset Y (relative Y)
 
 #### Convert Local Settings and Constants to Params
 We will support both the below settings (<snip> denotes where we have cut the code for brevity's sake) as defaults as well as params:
@@ -227,6 +227,7 @@ Within the original the noises are retrieved like this:
 
     nobj_terrain = nobj_terrain or minetest.get_perlin_map(np_terrain, chulens3d)
     nobj_spike = nobj_spike or minetest.get_perlin_map(np_spike, chulens2d)
+    
     local nvals_terrain = nobj_terrain:get3dMap_flat(minpos3d)
     local nvals_spike = nobj_spike:get2dMap_flat(minpos2d)
 
@@ -266,3 +267,40 @@ Where the indexes are incremented, we increment the `relative_y` as well in the 
         ni2d = ni2d + sidelen
     end
 
+At certain places absolute Y is used, these must be replaced with relative Y. E.g.:
+
+    local grad = YSURFCEN / TERSCA + spikeoff
+
+Must be replaced with:
+
+    local grad = (YSURFCEN - relative_y) / TERSCA + spikeoff
+
+Then the following:
+
+    if relative_y > YSURFMAX then
+        grad = math.max(
+            -FLOATFAC * math.abs(math.cos(YSURFMAX * floatper)),
+               grad
+        )
+    elseif relative_y < YSURFMIN then
+        grad = math.min(
+            UNDERFAC * YUNDERCEN ^ 2 + UNDEROFF,
+            grad
+        )
+    end
+
+Into:
+
+    if relative_y > YSURFMAX then
+        grad = math.max(
+            -FLOATFAC * math.abs(math.cos((relative_y - YSURFMAX) * floatper)),
+               grad
+        )
+    elseif relative_y < YSURFMIN then
+        grad = math.min(
+            UNDERFAC * (relative_y - YUNDERCEN) ^ 2 + UNDEROFF,
+            grad
+        )
+    end
+
+Etc., etc. Compare the original levels code with the end result here https://github.com/evrooije/multi_map/blob/master/multi_map_generators/mmgen_levels.lua to see the differences between a normal map generator and one that works within the multi_map framework.
