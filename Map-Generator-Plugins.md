@@ -160,7 +160,8 @@ Have a look at the original at https://github.com/paramat/levels/blob/master/ini
 * At the start, constants are defined. These could potentially be tuned in order to tweak the appearance of the terrain. As such, you can consider making these parameters
 * It then continues to define noises. You can consider rewriting these into global noises
 * 
-#### Convert Settings to Params
+
+#### Convert Local Settings and Constants to Params
 We will support both the below settings (<snip> denotes where we have cut the code for brevity's sake) as defaults as well as params:
 
     local TERSCA = 96
@@ -179,14 +180,15 @@ We leave the above settings in. At the same time, we will have params containing
         luxcha = 1 / 9 ^ 3
     }
 
-Within the generator's callback function, these parameters can be e.g. queried like this:
+In the original it e.g. states `if n_spike > TSPIKE then`. Within the generator's callback function, these parameters can be e.g. queried like this:
 
     function mmgen_levels.generate(current_layer, vm, area, data, minp, maxp,
-                                   offset_minp, offset_maxp)
-        if not params then params = {}
+                                   offset_minp, offset_maxp, params)
+        if not params then params = {} end
         <snip>
         if n_spike > (params.tspike or TSPIKE) then
         <snip>
+    end
 
 #### Convert Local Noises to Global Noises
 The local noise to global noise conversion can be done this way. Change the 3D local noise parameters:
@@ -220,3 +222,47 @@ Into a global 2D noise:
         <snip>
         flags = "noeased"
     })
+
+Within the original the noises are retrieved like this:
+
+    nobj_terrain = nobj_terrain or minetest.get_perlin_map(np_terrain, chulens3d)
+    nobj_spike = nobj_spike or minetest.get_perlin_map(np_spike, chulens2d)
+    local nvals_terrain = nobj_terrain:get3dMap_flat(minpos3d)
+    local nvals_spike = nobj_spike:get2dMap_flat(minpos2d)
+
+This can be replaced with the following:
+
+    local nvals_terrain = get_global_3dmap_flat("terrain", chulens3d, minpos3d)
+    local nvals_spike = multi_map.get_global_2dmap_flat("spike", chulens2d, minpos2d)
+
+#### Introduce Offset Y
+We can leave the loops mostly intact as we will index 3D noises and can use the absolute Y for that. We want to introduce a relative Y which we can initialize with the offset Y passed to the function, like this:
+
+    local ni3d = 1
+    local ni2d = 1
+    local stable = {}
+    local under = {}
+    for z = z0, z1 do
+        for x = x0, x1 do
+            local si = x - x0 + 1
+            stable[si] = 0
+        end
+    
+        local relative_y = oy0 - 16
+    
+        for y = y0 - 16, y1 + 1 do
+            <snip>
+
+Where the indexes are incremented, we increment the `relative_y` as well in the `minp.y` to `maxp.y` loop:
+
+                <snip>
+                ni3d = ni3d + 1
+                ni2d = ni2d + 1
+                vi = vi + 1
+            end
+            ni2d = ni2d - sidelen
+            relative_y = relative_y + 1
+        end
+        ni2d = ni2d + sidelen
+    end
+
