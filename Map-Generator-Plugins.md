@@ -73,7 +73,7 @@ Instead of initializing your own noises locally within the map generator, you ca
     local height_map_2dmap =
         multi_map.get_global_2dmap_flat("height_map", chulenxz, minposxz)
 
-You do not need to specify a layer to use (as multi_map will internally determine that the current layer must be used). During the registration of the global map, multi_map will uniquely seed each layer's noise params. During map generation the noise and noise map of that layer is created and cached for the remainder of the on_generate call. The map generator or completely oblivious to the fact that a different noise is provided per layer, the code is layer agnostic and no layer specific calculations need to be done within the map generator to generate terrain. You only need to think about when to use offset positions or absolute positions when indexing the noise map.
+You do not need to specify a layer to use (as multi_map will internally determine that the current layer must be used). During the registration of the global map, multi_map will uniquely seed each layer's noise params. During map generation the noise and noise map of that layer is created and cached for the remainder of the `on_generate` call. The map generator or completely oblivious to the fact that a different noise is provided per layer, the code is layer agnostic and no layer specific calculations need to be done within the map generator to generate terrain. You only need to think about when to use offset positions or absolute positions when indexing the noise map.
 #### Populating the Voxel Manipulator Data
 To populate the `vm_data` using the aforementioned global 2D noise called "height_map", you can use the following bare bone z, y, x loops:
 
@@ -138,14 +138,14 @@ The voxel manipulator data, `vm_data`, is passed to this utility function and fi
 
 The offset Y position, `offset_minp.y`, is used to determine whether we are at the height at which we want to generate the singlenode chunks.
 
-One more very important (and hopefully also very noticeable) thing is the absence of any calls to the voxel manipulator, e.g. there is no `vm:set_data(vm_data)`, there is no `vm:calc_lighting()`, there is no `vm:write_to_map()` and there is no `vm:update_liquids()`. This is done by multi_map, and it is best left to multi_map unless you deem it absolutely necessary (and even then, you may run into issues due to the map being written at the very end of the on_generate call anyways).
+One more very important (and hopefully also very noticeable) thing is the absence of any calls to the voxel manipulator, e.g. there is no `vm:set_data(vm_data)`, there is no `vm:calc_lighting()`, there is no `vm:write_to_map()` and there is no `vm:update_liquids()`. This is done by multi_map, and it is best left to multi_map unless you deem it absolutely necessary (and even then, you may run into issues due to the map being written at the very end of the `on_generate` call anyways).
 
 As stated before, the voxel manipulator data is passed around to various generators in the chain. Only when all generators are done should the data be written to the voxel manipulator, which is done by multi_map. But there are other concerns as well. When you have multiple layers with an overworld and underground, ensuring correct lighting is also a concern taken care of by the framework. As such, do not worry too much about the calls to the voxel manipulator, you can safely leave them out and your code will look much cleaner without them as well.
 ### Porting Mapgens to Multi Map
 #### Overview of Porting
 When porting an existing map generator to multi_map, you generally have to follow these steps:
 
-* Replace the `minetest.register_on_generate` call with the multi_map map generator function signature
+* Replace the `minetest.register_on_generated` call with the multi_map map generator function signature
 * Remove the retrieval of the voxel manipulator, area, voxel manipulator data. Please note, possibly your version uses `data` instead of `vm_data`. If so, just replace the `vm_data` with `data` in the function's signature
 * Consider testing if data has already been written to the voxel manipulator data array or not by testing whether the element you are about to write is `ignore`. Skip if it is not. E.g. if you place buildings, you might want to test existing data in order for the original data not to be overwritten. When you generate an underground lava lake in a large cave realm, this might be a less relevant test to perform.
 * Remove the calls to write the data to the voxel manipulator, i.e. remove `vm:set_data`, `vm:calc_lighting`, `vm:write_to_map`, `vm:update_liquids` calls
