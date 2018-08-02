@@ -251,7 +251,7 @@ You need to change this callback registration into a normal function with the fo
 
 You place the `mmgen_levels` table definition at the very beginning of the code, in order to define a function in that table. It can then later be used to uniquely reference the function to use for the multi_map generator plugin registration (e.g. in case you have multiple map generators that all have a function named `generate`).
 
-We then define a `generate` function in the `mmgen_levels` table using the standard multi_map generator plugin function signature. There is one minor deviation, which is the use of `data` instead of `vm_data`. This is easier as the original mapgen uses `data`. So to avoid having to replace all occurences of `data` with `vm_data` we just change the signature instead.
+We then define a `generate` function in the `mmgen_levels` table using the standard multi_map generator plugin function signature. There is one minor deviation, which is the use of `data` instead of `vm_data`. This is easier as the original mapgen uses `data`. So to avoid having to replace all occurences of `data` with `vm_data` we just change the name of the argument in the signature instead.
 #### Introduce Offset Y
 We can leave the loops mostly intact as we will index 3D noises and can use the absolute Y for that. We want to introduce a relative Y which we can initialize with the offset Y passed to the function, like this:
 
