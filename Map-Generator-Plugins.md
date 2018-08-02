@@ -145,7 +145,7 @@ When porting an existing map generator to multi_map, you generally have to follo
 * Optional but highly recommended, change any local noises you have into global ones. Not doing so could lead to out of memory errors on LuaJIT
 * Introduce the offset Y positions where needed
   * Are you using 2D noises solely, you can replace `minp.y` and `maxp.y` with `offset_minp.y` and `offset_maxp.y` in e.g. your Y loop
-  * If you use both 2D and 3D noises, you best introduce a separate offset Y variable which you increase with each step in the Y loop, e.g. initialize `local oy = offset_minp.y' and then increase by 1 in the `minp.y` to `maxp.y` loop e.g. `oy = oy + 1`. This way you can reserve y for absolute Y coordinates and use that to index the 3D map, and you can use the offset/ relative Y for e.g. terrain map height testing relative to the layer's Y centerpoint
+  * If you use both 2D and 3D noises, you best introduce a separate offset Y variable which you increase with each step in the Y loop, e.g. initialize `local oy = offset_minp.y` and then increase by 1 in the `minp.y` to `maxp.y` loop e.g. `oy = oy + 1`. This way you can reserve y for absolute Y coordinates and use that to index the 3D map, and you can use the offset/ relative Y for e.g. terrain map height testing relative to the layer's Y centerpoint
 * Optionally, if you have any other settings or contants at the top of your map generator, you could consider changing them into parameters that you can pass at map generator registration time
 * Optionally, you can replace calls to `minetest.get_content_id` with [[multi_map.node]]
 
