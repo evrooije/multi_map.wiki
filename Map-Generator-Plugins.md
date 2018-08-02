@@ -125,7 +125,9 @@ Let's have a look at the simple generator, after which I will explain a little b
     
     end
 
-This simple generator does not have a loop to populate the "terrain". It uses multi_map's [[multi_map.generate_singlenode_chunk]] utility function to generate singlenode mapchunks. The voxel manipulator data, `vm_data`, is passed to this utility function and filled there accordingly. The `params` are parsed and the node to populate the chunk with and the height are retrieved from the params table if available. The content ID is retrieved from [[multi_map.node]], a utility table that caches previously retrieved content ID's and is a tad bit easier to use (i.e. spell) than `minetest.get_content_id`.
+This simple generator does not have a loop to populate the "terrain". It uses multi_map's [[multi_map.generate_singlenode_chunk]] utility function to generate singlenode mapchunks. When you create map generator plugins for multi_map you would nomrally have a loop and use noises to determine the terrain shape, just like with normal map generators.
+
+The voxel manipulator data, `vm_data`, is passed to this utility function and filled there accordingly. The `params` are parsed and the node to populate the chunk with and the height are retrieved from the params table if available. The content ID is retrieved from [[multi_map.node]], a utility table that caches previously retrieved content ID's and is a tad bit easier to use (i.e. spell) than `minetest.get_content_id`.
 
 The offset Y position, `offset_minp.y`, is used to determine whether we are at the height at which we want to generate the singlenode chunks.
 
