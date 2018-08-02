@@ -135,5 +135,20 @@ One more very important (and hopefully also very noticeable) thing is the absenc
 
 As stated before, the voxel manipulator data is passed around to various generators in the chain. Only when all generators are done should the data be written to the voxel manipulator, which is done by multi_map. But there are other concerns as well. When you have multiple layers with an overworld and underground, ensuring correct lighting is also a concern taken care of by the framework. As such, do not worry too much about the calls to the voxel manipulator, you can safely leave them out and your code will look much cleaner without them as well.
 ### Porting Mapgens to Multi Map
-#### Under Construction
-Under Construction
+#### Overview of Porting
+When porting an existing map generator to multi_map, you generally have to follow these steps:
+
+* Replace the `minetest.register_on_generate` call with the multi_map map generator function signature
+* Remove the retrieval of the voxel manipulator, area, voxel manipulator data. Please note, possibly your version uses `data` instead of `vm_data`. If so, just replace the `vm_data` with `data` in the function's signature
+* Consider testing if data has already been written to the voxel manipulator data array or not by testing whether the element you are about to write is `ignore`. Skip if it is not. E.g. if you place buildings, you might want to test existing data in order for the original data not to be overwritten. When you generate an underground lava lake in a large cave realm, this might be a less relevant test to perform.
+* Remove the calls to write the data to the voxel manipulator, i.e. remove `vm:set_data`, `vm:calc_lighting`, `vm:write_to_map`, `vm:update_liquids` calls
+* Optional but highly recommended, change any local noises you have into global ones. Not doing so could lead to out of memory errors on LuaJIT
+* Introduce the offset Y positions where needed
+  * Are you using 2D noises solely, you can replace `minp.y` and `maxp.y` with `offset_minp.y` and `offset_maxp.y` in e.g. your Y loop
+  * If you use both 2D and 3D noises, you best introduce a separate offset Y variable which you increase with each step in the Y loop, e.g. initialize `local oy = offset_minp.y' and then increase by 1 in the `minp.y` to `maxp.y` loop e.g. `oy = oy + 1`. This way you can reserve y for absolute Y coordinates and use that to index the 3D map, and you can use the offset/ relative Y for e.g. terrain map height testing relative to the layer's Y centerpoint
+* Optionally, if you have any other settings or contants at the top of your map generator, you could consider changing them into parameters that you can pass at map generator registration time
+* Optionally, you can replace calls to `minetest.get_content_id` with [[multi_map.node]]
+
+These are pretty much the steps needed, but we will go into an example below as well to show this process hands on and in more detail.
+#### Mapgen Porting Example
+Under construction
