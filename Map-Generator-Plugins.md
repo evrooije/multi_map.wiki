@@ -98,7 +98,7 @@ To populate the `vm_data` using the aforementioned global 2D noise called "heigh
 
 Notice how similar this loop looks like a normal map generation loop. Also, as you can see, the offset Y (`oy`) is used instead of the absolute Y to test whether to generate the stone terrain. This is one deviation from normal map generation logic that you need to consider. In the above example, when you want to index a 3D noise maps, make sure you use `nixyz` to index the noise map instead.
 #### Multi Map Simple Singlenode Terrain Generator
-Let's have a look at the simple generator, after which I will point out some additional things you need to keep in mind:
+Let's have a look at the simple generator, after which I will explain a little bit how it works and then point out some things you need to keep in mind:
 
     mmgen_simple = {}
     
