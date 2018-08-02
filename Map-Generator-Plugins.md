@@ -2,6 +2,7 @@
 * [Function Signature](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#function-signature)
   * [Overall Syntax and Parameters](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#overall-syntax-and-parameters)
   * [Voxel Manipulator data](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#voxel-manipulator-data)
+  * [Offset Positions](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#offset-positions)
   * [Parameters](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#parameters)
 * [Function Facilities and Structure](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#function-facilities-and-structure)
   * [Global Noises](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#global-noises)
