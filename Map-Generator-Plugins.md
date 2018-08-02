@@ -9,6 +9,13 @@
   * [Populating the Voxel Manipulator Data](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#populating-the-voxel-manipulator-data)
   * [Multi Map Simple Singlenode Terrain Generator](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#multi-map-simple-singlenode-terrain-generator)
 * [Porting Mapgens to Multi Map](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#porting-mapgens-to-multi-map)
+  * [Overview of Porting](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#overview-of-porting)
+  * [Mapgen Porting Example](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#mapgen-porting-example)
+  * [Convert Local Settings and Constants to Params](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#convert-local-settings-and-constants-to-params)
+  * [Convert Local Noises to Global Noises](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#convert-local-noises-to-global-noises)
+  * [Change the Callback Registration into a Function Definition](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#change-the-callback-registration-into-a-function-definition)
+  * [Remove Voxel Manipulator Retrieval and Calls](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#change-the-callback-registration-into-a-function-definition)
+  * [Introduce Offset Y](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#introduce-offset-y)
 
 ### Function Signature
 #### Overall Syntax and Parameters
@@ -252,6 +259,19 @@ You need to change this callback registration into a normal function with the fo
 You place the `mmgen_levels` table definition at the very beginning of the code, in order to define a function in that table. It can then later be used to uniquely reference the function to use for the multi_map generator plugin registration (e.g. in case you have multiple map generators that all have a function named `generate`).
 
 We then define a `generate` function in the `mmgen_levels` table using the standard multi_map generator plugin function signature. There is one minor deviation, which is the use of `data` instead of `vm_data`. This is easier as the original mapgen uses `data`. So to avoid having to replace all occurences of `data` with `vm_data` we just change the name of the argument in the signature instead.
+#### Remove Voxel Manipulator Retrieval and Calls
+Bluntly remove the following lines:
+
+    local vm, emin, emax = minetest.get_mapgen_object("voxelmanip")
+    local area = VoxelArea:new{MinEdge=emin, MaxEdge=emax}
+    local data = vm:get_data()
+    <snip>
+    vm:set_data(data)
+    vm:calc_lighting()
+    vm:write_to_map(data)
+    vm:update_liquids()
+
+The voxel manipulator, area and data are pushed into the function by multi_map. The framework also takes care of writing the data back.
 #### Introduce Offset Y
 We can leave the loops mostly intact as we will index 3D noises and can use the absolute Y for that. We want to introduce a relative Y which we can initialize with the offset Y passed to the function, like this:
 
@@ -319,4 +339,6 @@ Into:
         )
     end
 
-Etc., etc., etc. At every point where an absolute Y value is used in the original (the `y` from the `minp.y` to `maxp.y` loop), you need to consider whether the relative Y must be used in the multi_map compatible version. Compare the original levels code at https://github.com/paramat/levels/blob/master/init.lua with the end result here https://github.com/evrooije/multi_map/blob/master/multi_map_generators/mmgen_levels.lua to see all the differences between a normal map generator and one that works within the multi_map framework. The code is very similar except where you either choose to or need to use multi_map constructs. In most cases porting a map generator to a multi_map compatible map generator plugin should be pretty straightforward.
+Etc., etc., etc. At every point where an absolute Y value is used in the original (the `y` from the `minp.y` to `maxp.y` loop), you need to consider whether the relative Y must be used in the multi_map compatible version. Compare the original levels code at https://github.com/paramat/levels/blob/master/init.lua with the end result here https://github.com/evrooije/multi_map/blob/master/multi_map_generators/mmgen_levels.lua to see all the differences between a normal map generator and one that works within the multi_map framework.
+
+All in all, the code is very similar except where you either choose to or need to use multi_map constructs. In most cases porting a map generator to a multi_map compatible map generator plugin should be pretty straightforward.
