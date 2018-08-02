@@ -14,7 +14,7 @@
   * [Convert Local Settings and Constants to Params](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#convert-local-settings-and-constants-to-params)
   * [Convert Local Noises to Global Noises](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#convert-local-noises-to-global-noises)
   * [Change the Callback Registration into a Function Definition](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#change-the-callback-registration-into-a-function-definition)
-  * [Remove Voxel Manipulator Retrieval and Calls](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#change-the-callback-registration-into-a-function-definition)
+  * [Remove Voxel Manipulator Retrieval and Calls](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#remove-voxel-manipulator-retrieval-and-calls)
   * [Introduce Offset Y](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#introduce-offset-y)
 
 ### Function Signature
