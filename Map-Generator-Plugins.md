@@ -1,7 +1,7 @@
 ### Contents
 * [Function Signature](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#function-signature)
   * [Overall Syntax and Parameters](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#overall-syntax-and-parameters)
-  * [Voxel Manipulator data](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#voxel-manipulator-data)
+  * [Voxel Manipulator Data](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#voxel-manipulator-data)
   * [Offset Positions](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#offset-positions)
   * [Parameters](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#parameters)
 * [Function Facilities and Structure](https://github.com/evrooije/multi_map/wiki/Map-Generator-Plugins#function-facilities-and-structure)
@@ -13,7 +13,7 @@
 ### Function Signature
 #### Overall Syntax and Parameters
     function f(current_layer, vm, area, vm_data, minp, maxp,
-               offset_minp, offset_maxp, params)
+               offset_minp, offset_maxp [, params])
 
 |Parameter|Type|Description|
 |---|---|---|
@@ -25,10 +25,10 @@
 |maxp|vector3d|The maximum position of the area|
 |offset_minp|vector3d|The minimum position of the area, with the Y coordinate relative to the current layer's Y centerpoint|
 |offset_minp|vector3d|The maximum position of the area, with the Y coordinate relative to the current layer's Y centerpoint|
-|params|   |The paramaters, as passed during the [[multi_map.register_generator]] or [[multi_map.register_fallback_generator]] call|
+|params|   |Optional paramaters, as passed during the [[multi_map.register_generator]] or [[multi_map.register_fallback_generator]] call|
 
-As can be seen, many paramaters will provide you with the basics needed to do map generation. The framework initializes such things as the voxel manipulator, the area, the positions, etc. only once and passes them to all the generators in the chain. This way, map generators do not have to bother getting the voxel manipulator or setting the positions.
-#### Voxel Manipulator data
+As can be seen, many of the function's arguments will provide you with the basics needed to do map generation. The framework initializes such things as the voxel manipulator, the area, the positions, etc. only once and passes them to all the generators in the chain. This way, map generators do not have to bother getting the voxel manipulator or setting the positions.
+#### Voxel Manipulator Data
 The `vm_data` which is to contain the content ID's of the nodes you want to place is passed to the function. This is done as there could be multiple generators in the chain that will have to work on the same data. E.g. one generator will generate stone terrian by setting certain elements in the content ID array to stone. The next generator could carve out some caves by setting air in the array. Yet another will then test the array for flat areas in order to place buildings or other structures, which are then again written to the `vm_data` array. As such, it is essential to understand that the voxel manipulator data array is created once and that you should understand that it could potentially already contain data (so you may need to test for `ignore` nodes before writing).
 
 You should never set the `vm_data` to a new array and write this array to the voxel manipulator, as that will be completely useless. The vm_data reference in the framework is the one that will be used in a final call to set the voxel manipulators data. This will overwrite any data that you had put in your own (local) array.
