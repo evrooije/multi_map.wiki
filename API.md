@@ -47,6 +47,7 @@ Under construction :-)
 [[multi_map.generate_singlenode_chunk]]<br/>
 [[multi_map.generate_singlenode_plane]]<br/>
 [[multi_map.set_current_layer]]<br/>
+[[multi_map.get_layer]]<br/>
 <br/>
 [[multi_map.get_offset_y]]<br/>
 [[multi_map.get_absolute_centerpoint]]<br/>
