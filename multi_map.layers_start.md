@@ -14,4 +14,4 @@ Tests whether the player's position is below where the multi_map layer generatio
 
 #### Notes
 * Do not set this value, unless you really know what you are doing ...
-* Derived from [[multi_map.layers_start_chunk]]: `multi_map.layer_start_chunks * 80`
+* Derived from [[multi_map.layers_start_chunk]]: `multi_map.layers_start_chunk * 80`
