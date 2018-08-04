@@ -10,7 +10,7 @@
 |maxp|vector3d|The maximum position of the chunk in which the create the plane|
 |area|VoxelArea|The current voxel manipulator area|
 |vm_data|integer[]|The voxel data array to fill with the specified content/ node|
-|y|integer|The exact Y level where to place the plane|
+|y|float|The exact Y level where to place the plane|
 |content_id|integer|The content ID (a.k.a. the type of node) of the plane|
 
 #### Description
