@@ -6,7 +6,7 @@
 |Parameter|Type|Description|
 |---------|----|-----------|
 |name|string|Name of the global noise for which to get the noise map|
-|culenxyz|vector3d|Chunk length as 3D vector|
+|chulenxyz|vector3d|Chunk length as 3D vector|
 |minposxyz|vector3d|The minimum 3D position to get the noise values of|
 
 #### Description
