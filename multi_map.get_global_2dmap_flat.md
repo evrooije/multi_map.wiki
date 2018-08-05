@@ -6,7 +6,7 @@
 |Parameter|Type|Description|
 |---------|----|-----------|
 |name|string|Name of the global noise for which to get the noise map|
-|culenxz|vector3d|Chunk length as 2D vector|
+|chulenxz|vector3d|Chunk length as 2D vector|
 |minposxz|vector3d|The minimum 2D position to get the noise values of|
 |layer|integer|Optional layer for which to get the noise. If nil, [[multi_map.current_layer]] will be used|
 
