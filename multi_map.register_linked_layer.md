@@ -34,6 +34,6 @@ If two different layers are linked, you can effectively move up or down a layer 
 Links layer 19 with 20 on layer 19's positive X edge, and link back (20 to 19) on the negative X edge of layer 20.
 
 #### Notes
-* You can use the constants in [[multi_map.world_edge]] to easily specify the edge parameter in the call to this function.
+* You can use the constants in [[multi_map.world_edge]] to easily specify the edge parameter in the call to this function
 * Keep in mind that during noise mixing, two arrays are mixed together. This could result in a spike in memory use so keep a close eye on that
 * Make sure that the global [[multi_map.wrap_layers]] is set to true for noise mixing and mirroring to actually take place
