@@ -1,5 +1,3 @@
-Under construction :-)
-
 ### Main Settings
 [[multi_map.number_of_layers]]<br/>
 [[multi_map.layers_start_chunk]]<br/>
