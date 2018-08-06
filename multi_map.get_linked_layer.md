@@ -22,3 +22,4 @@ The first statement links layer 19 with 20 on the positive X edge, and links bac
 
 #### Notes
 * You can use the constants in [[multi_map.world_edge]] to easily specify the edge parameter in the call to this function
+* See also [[multi_map.register_linked_layer]] for an extensive discussion on how linked layers work
