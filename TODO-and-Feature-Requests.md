@@ -6,3 +6,4 @@
 * Provide string.format way of specifying the text to display in the HUD
 * Maybe add defaults to the documentation for e.g. settings?
 * Maybe add "Returns:" or a "Returns" section to functions that have a return value?
+* Make an article or multiple articles for each map generator plugin supplied with the framework, i.e. levels, simple (and testauri)
