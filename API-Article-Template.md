@@ -5,7 +5,7 @@
 #### Parameters
 |Parameter|Type|Description|
 |---------|----|-----------|
-|   |   |   |
+||||
 
 #### Description
 Description:
@@ -14,7 +14,7 @@ Table variables:
 
 |Variable|Type|Description|
 |--------|----|-----------|
-|   |   |   |
+||||
 
 #### Example
 
