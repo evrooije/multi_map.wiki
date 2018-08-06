@@ -1,3 +1,7 @@
+#### Syntax
+
+    mmgen_levels.generate
+
 #### Description
 Under construction
 #### Plugin Parameters
