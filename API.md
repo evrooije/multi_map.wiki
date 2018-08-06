@@ -79,5 +79,5 @@
 [[mm]]
 <br/>
 [[Nodes]]<br/>
-[[Internal Tables]]<br/>
+[[Tables]]<br/>
 
