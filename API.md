@@ -27,9 +27,9 @@
 [[multi_map.register_fallback_generator]]<br/>
 
 ### Plugins
-[[mmgen_simple]]
-[[mmgen_levels]]
-[[mmgen_testauri]]
+[[mmgen_simple]]<br/>
+[[mmgen_levels]]<br/>
+[[mmgen_testauri]]<br/>
 
 ### HUD
 [[multi_map.hud.enabled]]<br/>
