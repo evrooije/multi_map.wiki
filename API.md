@@ -26,6 +26,11 @@
 [[multi_map.register_generator]]<br/>
 [[multi_map.register_fallback_generator]]<br/>
 
+### Plugins
+[[mmgen_simple]]
+[[mmgen_levels]]
+[[mmgen_testauri]]
+
 ### HUD
 [[multi_map.hud.enabled]]<br/>
 [[multi_map.hud.update_time]]<br/>
