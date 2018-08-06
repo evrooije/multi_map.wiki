@@ -26,7 +26,7 @@
 [[multi_map.register_generator]]<br/>
 [[multi_map.register_fallback_generator]]<br/>
 
-### Plugins
+### Generators
 [[mmgen_simple]]<br/>
 [[mmgen_levels]]<br/>
 [[mmgen_testauri]]<br/>
