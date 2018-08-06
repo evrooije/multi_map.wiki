@@ -66,8 +66,9 @@
 <br/>
 [[multi_map.get_which_world_edge]]<br/>
 [[multi_map.in_mixing_area]]<br/>
-[[multi_map.in_mirrored_area]]<br/>
-[[multi_map.in_teleport_area]]<br/>
+[[multi_map.in_mirrored_area_1]]<br/>
+[[multi_map.in_mirrored_area_2]]<br/>
+[[multi_map.in_skip_area]]<br/>
 <br/>
 [[multi_map.mix_noise_map_x]]<br/>
 [[multi_map.mix_noise_map_z]]<br/>
