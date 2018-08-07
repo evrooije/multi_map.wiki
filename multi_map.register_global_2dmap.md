@@ -22,6 +22,7 @@ The noise parameters table must be structured according to the Minetest way of s
 |octaves|integer|How many iterations of noise to apply. Higher values will run another noise on top of the previous one, adding more detail to the noise|
 |persist|float|The persistence determines how strong the effect is of each octave, e.g. higher persistence will result in other octaves having more weight on the overall noise|
 |lacunarity|float|The amount of detail to add or remove to each iteration (octave) of the noise, e.g. having a lacunarity value of more than 1.0 will result in finer grained detail for each layer|
+|flags|string|The `eased`, `noeased` and `absvalue` flags that can be specified for the noise. `eased` smoothes the noise, `noeased` does not smooth it. `absvalue` takes the absolute value (so always positive) of the noise|
 
 #### Example
 
@@ -33,7 +34,8 @@ The noise parameters table must be structured according to the Minetest way of s
             spread = {x=2048, y=2048, z=2048},
             seed = 6897925,
             octaves = 7,
-            persist = 0.7
+            persist = 0.7,
+            flags = "noeased",
         }
     )
 
