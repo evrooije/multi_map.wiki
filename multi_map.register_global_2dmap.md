@@ -9,7 +9,7 @@
 |params|table|Noisse parameters as per the Minetest standard to configure noises|
 
 #### Description
-Register a named global noise to be used for 2D noise maps.
+Register a named global noise to be used for 2D noise maps, which can then be retrieved using [[multi_map.get_global_2dmap_flat]].
 
 The noise parameters table must be structured according to the Minetest way of specifying noises. For completeness sake (and since the Minetest documentation is a bit sparse) these are:
 
