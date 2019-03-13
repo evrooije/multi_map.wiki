@@ -11,7 +11,7 @@
 |layer|integer|Optional layer for which to get the noise. If nil, [[multi_map.current_layer]] will be used|
 
 #### Description
-Return the noise values for a specified 2D position from a global named 2D noise map. The return value is a flat array similar to the return value of `PerlinNoiseMap:get2dMap_flat(pos)`.
+Return the noise values for a specified 2D position from a global named 2D noise map, as registered via [[multi_map.register_global_2dmap]]. The return value is a flat array similar to the return value of `PerlinNoiseMap:get2dMap_flat(pos)`.
 
 #### Example
 
