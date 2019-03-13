@@ -10,7 +10,7 @@
 |minposxyz|vector3d|The minimum 3D position to get the noise values of|
 
 #### Description
-Return the noise values for a specified 3D position from a global named 3D noise map. The return value is a flat array similar to the return value of `PerlinNoiseMap:get3dMap_flat(pos)`.
+Return the noise values for a specified 3D position from a global named 3D noise map, as registered via [[multi_map.register_global_3dmap]]. The return value is a flat array similar to the return value of `PerlinNoiseMap:get3dMap_flat(pos)`.
 
 #### Example
 
